@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TinyPal - AI-Powered Parenting Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #F8F9FA;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: white;
+            padding: 20px;
+            border-bottom: 1px solid #E9ECEF;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .back-button {
+            color: #007AFF;
+            text-decoration: none;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2C3E50;
+        }
+        
+        .tinu-button {
+            background: #007AFF;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .home-container {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .welcome-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2C3E50;
+            margin-bottom: 12px;
+        }
+        
+        .welcome-subtitle {
+            font-size: 18px;
+            color: #6C757D;
+            margin-bottom: 60px;
+            line-height: 24px;
+        }
+        
+        .features-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .feature-button {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #F0F0F0;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .feature-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .feature-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2C3E50;
+            margin-bottom: 8px;
+        }
+        
+        .feature-description {
+            font-size: 16px;
+            color: #6C757D;
+            line-height: 22px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #F0F0F0;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2C3E50;
+            margin-bottom: 12px;
+        }
+        
+        .card-content {
+            font-size: 16px;
+            color: #34495E;
+            line-height: 24px;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: flex-end;
+            align-items: flex-end;
+            z-index: 1000;
+        }
+        
+        .bottom-sheet {
+            background: white;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            width: 100%;
+            max-height: 80%;
+            min-height: 50%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .handle {
+            width: 40px;
+            height: 4px;
+            background: #E0E0E0;
+            border-radius: 2px;
+            margin: 8px auto 16px;
+        }
+        
+        .tinu-header {
+            padding: 20px;
+            border-bottom: 1px solid #E9ECEF;
+        }
+        
+        .tinu-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2C3E50;
+            margin-bottom: 4px;
+        }
+        
+        .tinu-subtitle {
+            font-size: 14px;
+            color: #6C757D;
+        }
+        
+        .tinu-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .tinu-card {
+            background: #F8F9FA;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .tinu-card-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2C3E50;
+            margin-bottom: 8px;
+        }
+        
+        .tinu-card-content {
+            font-size: 14px;
+            color: #34495E;
+            line-height: 20px;
+        }
+        
+        .chips-container {
+            padding: 20px;
+            border-top: 1px solid #F0F0F0;
+        }
+        
+        .chips-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2C3E50;
+            margin-bottom: 12px;
+        }
+        
+        .chips-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+        }
+        
+        .chip {
+            background: #F8F9FA;
+            border-radius: 20px;
+            padding: 8px 16px;
+            border: 1px solid #E9ECEF;
+            white-space: nowrap;
+            cursor: pointer;
+            font-size: 14px;
+            color: #495057;
+            font-weight: 500;
+        }
+        
+        .input-container {
+            padding: 20px;
+            border-top: 1px solid #F0F0F0;
+        }
+        
+        .input-wrapper {
+            display: flex;
+            align-items: flex-end;
+            background: #F8F9FA;
+            border-radius: 24px;
+            padding: 8px 16px;
+        }
+        
+        .text-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            color: #2C3E50;
+            outline: none;
+            min-height: 40px;
+            resize: none;
+        }
+        
+        .send-button {
+            background: #007AFF;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin-left: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .close-button {
+            background: #6C757D;
+            color: white;
+            border: none;
+            margin: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: calc(100% - 40px);
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        
+        .loading-content {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .loading-text {
+            margin-top: 16px;
+            font-size: 16px;
+            color: #2C3E50;
+        }
+        
+        @media (max-width: 768px) {
+            .features-container {
+                padding: 0 20px;
+            }
+            
+            .content {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="#" class="back-button" id="backButton">← Back</a>
+            <h1 class="title" id="headerTitle">TinyPal</h1>
+            <a href="#" class="tinu-button" id="tinuButton" style="display: none;">Ask Tinu</a>
+        </div>
+        
+        <div class="content" id="content">
+            <!-- Home Screen -->
+            <div id="homeScreen" class="home-container">
+                <h2 class="welcome-title">Welcome to TinyPal</h2>
+                <p class="welcome-subtitle">Your AI-powered parenting companion</p>
+                
+                <div class="features-container">
+                    <div class="feature-button" onclick="showScreen('didYouKnow')">
+                        <span class="feature-icon">💡</span>
+                        <h3 class="feature-title">Did You Know?</h3>
+                        <p class="feature-description">Discover amazing parenting facts and tips</p>
+                    </div>
+                    
+                    <div class="feature-button" onclick="showScreen('flashCard')">
+                        <span class="feature-icon">🎴</span>
+                        <h3 class="feature-title">Flash Cards</h3>
+                        <p class="feature-description">Interactive learning cards for parents</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Did You Know Screen -->
+            <div id="didYouKnowScreen" style="display: none;">
+                <div class="card">
+                    <h3 class="card-title">Reading Benefits</h3>
+                    <p class="card-content">Children who read for just 20 minutes a day are exposed to 1.8 million words per year, significantly boosting their vocabulary.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Sleep Importance</h3>
+                    <p class="card-content">A consistent bedtime routine can improve your child's sleep quality by up to 40% and help with overall development.</p>
+                </div>
+            </div>
+            
+            <!-- Flash Card Screen -->
+            <div id="flashCardScreen" style="display: none;">
+                <div class="card">
+                    <h3 class="card-title">Screen Time Recommendation</h3>
+                    <p class="card-content">Children aged 2-5 should have no more than 1 hour of high-quality screen time per day.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Sleep Duration</h3>
+                    <p class="card-content">A 3-year-old should get 10-13 hours of sleep per day, including naps, for optimal growth.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tinu Bottom Sheet -->
+    <div class="modal-overlay" id="tinuModal">
+        <div class="bottom-sheet">
+            <div class="handle"></div>
+            <div class="tinu-header">
+                <h2 class="tinu-title">Tinu Assistant</h2>
+                <p class="tinu-subtitle">Your AI parenting companion</p>
+            </div>
+            
+            <div class="tinu-content">
+                <div class="tinu-card">
+                    <h3 class="tinu-card-title">Quick Tip</h3>
+                    <p class="tinu-card-content">Try asking your child open-ended questions to encourage deeper thinking and conversation.</p>
+                </div>
+            </div>
+            
+            <div class="chips-container">
+                <h3 class="chips-title">Quick Options:</h3>
+                <div class="chips-scroll">
+                    <div class="chip" onclick="selectChip(this)">Reading tips</div>
+                    <div class="chip" onclick="selectChip(this)">Learning activities</div>
+                    <div class="chip" onclick="selectChip(this)">Behavior advice</div>
+                </div>
+            </div>
+            
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea class="text-input" id="messageInput" placeholder="Ask me anything..." rows="1"></textarea>
+                    <button class="send-button" onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+            
+            <button class="close-button" onclick="closeTinu()">Close</button>
+        </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div style="width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #007AFF; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+            <p class="loading-text">Loading Tinu...</p>
+        </div>
+    </div>
+    
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    
+    <script>
+        let currentScreen = 'home';
+        
+        function showScreen(screen) {
+            // Hide all screens
+            document.getElementById('homeScreen').style.display = 'none';
+            document.getElementById('didYouKnowScreen').style.display = 'none';
+            document.getElementById('flashCardScreen').style.display = 'none';
+            
+            // Show selected screen
+            document.getElementById(screen + 'Screen').style.display = 'block';
+            
+            // Update header
+            document.getElementById('backButton').style.display = 'block';
+            document.getElementById('tinuButton').style.display = 'block';
+            document.getElementById('headerTitle').textContent = 
+                screen === 'didYouKnow' ? 'Did You Know?' : 'Flash Cards';
+            
+            currentScreen = screen;
+        }
+        
+        function goHome() {
+            // Hide all screens
+            document.getElementById('homeScreen').style.display = 'block';
+            document.getElementById('didYouKnowScreen').style.display = 'none';
+            document.getElementById('flashCardScreen').style.display = 'none';
+            
+            // Update header
+            document.getElementById('backButton').style.display = 'none';
+            document.getElementById('tinuButton').style.display = 'none';
+            document.getElementById('headerTitle').textContent = 'TinyPal';
+            
+            currentScreen = 'home';
+        }
+        
+        function askTinu() {
+            document.getElementById('loadingOverlay').style.display = 'flex';
+            
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').style.display = 'none';
+                document.getElementById('tinuModal').style.display = 'flex';
+            }, 1000);
+        }
+        
+        function closeTinu() {
+            document.getElementById('tinuModal').style.display = 'none';
+        }
+        
+        function selectChip(chip) {
+            // Remove selection from all chips
+            document.querySelectorAll('.chip').forEach(c => c.style.background = '#F8F9FA');
+            
+            // Select current chip
+            chip.style.background = '#007AFF';
+            chip.style.color = 'white';
+            
+            // Simulate response
+            setTimeout(() => {
+                alert('Chip selected: ' + chip.textContent);
+                chip.style.background = '#F8F9FA';
+                chip.style.color = '#495057';
+            }, 500);
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                alert('Message sent: "' + message + '"');
+                input.value = '';
+            }
+        }
+        
+        // Event listeners
+        document.getElementById('backButton').onclick = (e) => {
+            e.preventDefault();
+            goHome();
+        };
+        
+        document.getElementById('tinuButton').onclick = (e) => {
+            e.preventDefault();
+            askTinu();
+        };
+        
+        // Auto-resize textarea
+        document.getElementById('messageInput').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+        });
+        
+        // Close modal when clicking outside
+        document.getElementById('tinuModal').onclick = (e) => {
+            if (e.target.id === 'tinuModal') {
+                closeTinu();
+            }
+        };
+    </script>
+</body>
+</html>
